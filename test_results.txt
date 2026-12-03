@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.6.0 -- /home/deeva/dwh_homework/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/deeva/dwh_homework/homework_05
+plugins: anyio-4.15.1
+collecting ... collected 8 items
+
+tests/test_kmeans.py::test_one_obvious_cluster PASSED                    [ 12%]
+tests/test_kmeans.py::test_two_separated_clusters PASSED                 [ 25%]
+tests/test_kmeans.py::test_identical_points PASSED                       [ 37%]
+tests/test_kmeans.py::test_empty_input PASSED                            [ 50%]
+tests/test_kmeans.py::test_empty_cluster_handling PASSED                 [ 62%]
+tests/test_kmeans.py::test_nan_inf_handling PASSED                       [ 75%]
+tests/test_kmeans.py::test_local_vs_distributed PASSED                   [ 87%]
+tests/test_kmeans.py::test_reproducibility PASSED                        [100%]
+
+=============================== warnings summary ===============================
+tests/test_kmeans.py: 32 warnings
+  /home/deeva/dwh_homework/venv/lib/python3.12/site-packages/pyspark/sql/pandas/utils.py:37: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(pandas.__version__) < LooseVersion(minimum_pandas_version):
+
+tests/test_kmeans.py: 54 warnings
+  /home/deeva/dwh_homework/venv/lib/python3.12/site-packages/pyspark/sql/pandas/conversion.py:485: Pandas4Warning: is_datetime64tz_dtype is deprecated and will be removed in a future version. Check `isinstance(dtype, pd.DatetimeTZDtype)` instead.
+    if should_localize and is_datetime64tz_dtype(s.dtype) and s.dt.tz is not None:
+
+tests/test_kmeans.py: 10 warnings
+  /home/deeva/dwh_homework/venv/lib/python3.12/site-packages/pyspark/sql/pandas/types.py:549: Pandas4Warning: The copy keyword is deprecated and will be removed in a future version. Copy-on-Write is active in pandas since 3.0 which utilizes a lazy copy mechanism that defers copies until necessary. Use .copy() to make an eager copy if necessary.
+    return pser.astype(pandas_type, copy=False)
+
+tests/test_kmeans.py: 64 warnings
+  /home/deeva/dwh_homework/venv/lib/python3.12/site-packages/pyspark/sql/pandas/types.py:570: Pandas4Warning: The copy keyword is deprecated and will be removed in a future version. Copy-on-Write is active in pandas since 3.0 which utilizes a lazy copy mechanism that defers copies until necessary. Use .copy() to make an eager copy if necessary.
+    return pser.astype(pandas_type, copy=False)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 8 passed, 160 warnings in 29.41s =======================
