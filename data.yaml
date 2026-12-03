@@ -1,0 +1,60 @@
+# Контракт данных для ДЗ 5: Распределенный K-Means
+
+# Описание объекта кластеризации
+object_description: >
+  Синтетические клиенты телеком-компании.
+  Каждый объект — один клиент с числовыми характеристиками
+  использования услуг.
+
+# Источник: воспроизводимый генератор (алгоритм ниже)
+source: synthetic_generator
+generator_seed: 42
+license: "Generated for educational purposes"
+
+# Признаки (8 числовых)
+features:
+  - name: monthly_charge
+    description: "Ежемесячный платёж, у.е."
+    distribution: "normal(50, 20), clipped [5, 200]"
+  - name: total_minutes
+    description: "Всего минут разговора в месяц"
+    distribution: "normal(500, 200), clipped [0, 2000]"
+  - name: data_usage_gb
+    description: "Потребление трафика, ГБ"
+    distribution: "normal(10, 5), clipped [0, 50]"
+  - name: num_calls
+    description: "Количество звонков в месяц"
+    distribution: "normal(30, 15), clipped [0, 200]"
+  - name: num_sms
+    description: "Количество SMS в месяц"
+    distribution: "normal(50, 25), clipped [0, 300]"
+  - name: customer_service_calls
+    description: "Обращения в поддержку"
+    distribution: "normal(2, 2), clipped [0, 20]"
+  - name: tenure_months
+    description: "Стаж клиента, месяцев"
+    distribution: "normal(24, 12), clipped [1, 120]"
+  - name: num_complaints
+    description: "Количество жалоб"
+    distribution: "normal(1, 1.5), clipped [0, 10]"
+
+# Идентификатор объекта
+id_column: customer_id
+
+# Параметры генерации
+n_samples: 1000000
+n_clusters_true: 5  # Истинное число кластеров для генерации
+
+# Обработка данных
+preprocessing:
+  drop_na: true
+  drop_inf: true
+  outlier_method: "iqr"  # IQR-метод для выбросов
+  outlier_factor: 1.5
+  scaling: "standard"    # StandardScaler
+  scale_on: "train_only" # Масштабирование только на рабочей части
+
+# Контрольный набор
+control_set:
+  n_samples: 10000
+  seed: 123
